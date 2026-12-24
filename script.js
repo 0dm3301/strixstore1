@@ -32,11 +32,29 @@ document.querySelectorAll(".product").forEach(p => {
   });
 });
 
-const total = () => cart.reduce((s, i) => s + i.price, 0);
+const form = $("#order");
+const { wilaya, commune, delivery } = form.elements;
+const option = (v, label) => `<option value="${v}">${label}</option>`;
+wilaya.innerHTML = option("", "Wilaya") + WILAYAS.map(w => option(w[0], `${String(w[0]).padStart(2, "0")} - ${w[1]}`)).join("");
+
+function fillCommunes() {
+  const w = WILAYAS[wilaya.value - 1];
+  commune.innerHTML = option("", "Commune") + (w ? w[4].map(c => option(c, c)).join("") : "");
+}
+const fee = () => {
+  const w = WILAYAS[wilaya.value - 1];
+  return w ? w[delivery.value === "Stopdesk" ? 3 : 2] : 0;
+};
+const subtotal = () => cart.reduce((s, i) => s + i.price, 0);
+const total = () => subtotal() + (cart.length ? fee() : 0);
+const feeText = () => !wilaya.value ? "Choose your wilaya" : fee() ? fee() + " DA" : "To be confirmed";
+wilaya.addEventListener("change", () => { fillCommunes(); render(); });
+delivery.addEventListener("change", render);
 
 function render() {
   $("#count").textContent = cart.length;
   $("#total").textContent = total() + " DA";
+  $("#fee").textContent = feeText();
   $("#items").innerHTML = cart.length
     ? cart.map((item, i) => `<li class="row"><span>${item.text}<br><b>${item.price} DA</b></span><button class="link" data-i="${i}">Remove</button></li>`).join("")
     : "<li>Your cart is empty. Add a hoodie or a jogger.</li>";
@@ -54,18 +72,20 @@ $("#order").addEventListener("submit", async e => {
   if (!cart.length) { $("#msg").textContent = "Add an item to your cart first."; return; }
   const d = new FormData(e.target);
   const text = ["New order:", ...cart.map(i => `- ${i.text}: ${i.price} DA`),
-    `Total: ${total()} DA (delivery not included)`,
+    `Delivery (${delivery.value}): ${feeText()}`,
+    `Total: ${total()} DA`,
     `Name: ${d.get("name")}`, `Phone: ${d.get("phone")}`,
-    `Wilaya: ${d.get("wilaya")}`, `Address: ${d.get("address")}`].join("\n");
-  const form = e.target, button = form.querySelector("button");
+    `Wilaya: ${wilaya.selectedOptions[0].text}`, `Commune: ${d.get("commune")}`, `Address: ${d.get("address")}`].join("\n");
+  const button = form.querySelector("button");
   button.disabled = true;
   $("#msg").textContent = "Sending your order...";
   try {
     const res = await fetch(ORDER_URL, { method: "POST", body: JSON.stringify({ text }) });
     if (!(await res.json()).ok) throw new Error("not sent");
     cart.length = 0;
-    render();
     form.reset();
+    fillCommunes();
+    render();
     $("#msg").textContent = "Order received. We will call you to confirm.";
   } catch {
     $("#msg").textContent = "Your order was not sent. Please try again.";
@@ -73,4 +93,5 @@ $("#order").addEventListener("submit", async e => {
   button.disabled = false;
 });
 
+fillCommunes();
 render();

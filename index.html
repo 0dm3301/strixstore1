@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STRIX — Baggy hoodies and joggers</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header>
@@ -37,17 +37,24 @@
 <aside id="cart" aria-label="Your cart">
   <div class="row"><h2>Your cart</h2><button class="link" id="closeCart">Close</button></div>
   <ul id="items"></ul>
+  <p class="row"><span>Delivery</span><span id="fee"></span></p>
   <p class="row total"><span>Total</span><span id="total">0 DA</span></p>
-  <p class="note">Delivery fee is confirmed with you before shipping.</p>
+  
   <form id="order">
     <input name="name" placeholder="Full name" aria-label="Full name" required>
     <input name="phone" type="tel" placeholder="Phone number" aria-label="Phone number" pattern="0[5-7][0-9]{8}" title="10 digits starting with 05, 06 or 07" required>
-    <input name="wilaya" placeholder="Wilaya" aria-label="Wilaya" required>
-    <input name="address" placeholder="Commune and address" aria-label="Commune and address" required>
+    <select name="wilaya" aria-label="Wilaya" required></select>
+    <select name="commune" aria-label="Commune" required></select>
+    <select name="delivery" aria-label="Delivery type">
+      <option value="Domicile">Home delivery (Domicile)</option>
+      <option value="Stopdesk">Pickup at office (Stopdesk)</option>
+    </select>
+    <input name="address" placeholder="Address" aria-label="Address" required>
     <button class="btn" type="submit">Place order</button>
     <p class="note" id="msg" role="status"></p>
   </form>
 </aside>
-<script src="script.js?v=3"></script>
+<script src="data.js?v=1"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

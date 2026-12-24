@@ -56,7 +56,7 @@ legend{font-weight:700;margin-bottom:10px}
 .total{font-size:1.4rem;font-weight:800}
 .note{font-size:.9rem;color:#555;margin:8px 0}
 #order{display:grid;gap:10px}
-#order input{font:inherit;padding:12px;border:2px solid var(--fleece);border-radius:10px}
+#order input,#order select{width:100%;min-width:0;background:#fff;color:var(--ink);font:inherit;padding:12px;border:2px solid var(--fleece);border-radius:10px}
 
 @media(max-width:760px){
   nav{display:none}
