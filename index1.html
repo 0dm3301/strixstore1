@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STRIX — Baggy hoodies and joggers</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#">STRIX</a>
+  <nav><a href="#hoodie">Hoodie</a><a href="#jogger">Jogger</a></nav>
+  <button class="btn small" id="openCart">Cart (<span id="count">0</span>)</button>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Wear it<br>baggy.</h1>
+  <div class="hang">
+    <img class="h1img" src="images/hoodie-grey.jpg" alt="Grey oversized hoodie">
+    <img class="h2img" src="images/hoodie-black.jpg" alt="Black oversized hoodie">
+  </div>
+  <div class="intro">
+    <p>Oversized hoodies and wide-leg joggers in grey and black. Pay when your order arrives.</p>
+    <a class="btn" href="#hoodie">Shop now</a>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Hoodie 2950 DA</span><span>Jogger 2300 DA</span><span>Cash on delivery</span><span>Grey and black</span>
+  <span>Hoodie 2950 DA</span><span>Jogger 2300 DA</span><span>Cash on delivery</span><span>Grey and black</span>
+</div></div>
+
+<section class="product" id="hoodie" data-name="Oversized hoodie" data-price="2950" data-key="hoodie"></section>
+<section class="product flip" id="jogger" data-name="Super baggy jogger" data-price="2300" data-key="jogger"></section>
+</main>
+
+<footer><strong>STRIX</strong><p>Questions about sizing or delivery? Message us on WhatsApp.</p></footer>
+
+<aside id="cart" aria-label="Your cart">
+  <div class="row"><h2>Your cart</h2><button class="link" id="closeCart">Close</button></div>
+  <ul id="items"></ul>
+  <p class="row total"><span>Total</span><span id="total">0 DA</span></p>
+  <p class="note">Delivery fee is confirmed with you before shipping.</p>
+  <form id="order">
+    <input name="name" placeholder="Full name" aria-label="Full name" required>
+    <input name="phone" type="tel" placeholder="Phone number" aria-label="Phone number" pattern="0[5-7][0-9]{8}" title="10 digits starting with 05, 06 or 07" required>
+    <input name="wilaya" placeholder="Wilaya" aria-label="Wilaya" required>
+    <input name="address" placeholder="Commune and address" aria-label="Commune and address" required>
+    <button class="btn" type="submit">Order on WhatsApp</button>
+    <p class="note" id="msg" role="status"></p>
+  </form>
+</aside>
+<script src="script.js"></script>
+</body>
+</html>
