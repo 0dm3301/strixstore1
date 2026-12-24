@@ -16,9 +16,9 @@ nav a:hover{background-size:100% 2px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 .hero{position:relative;min-height:calc(100vh - 66px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:3vh 5vw 5vh;overflow:hidden}
-h1{font-size:clamp(4rem,17vw,15rem);font-stretch:75%;font-weight:800;line-height:.82;text-align:center;animation:stretch 1.4s cubic-bezier(.2,.8,.2,1) both}
+h1{font-size:clamp(4rem,17vw,15rem);font-stretch:75%;font-weight:800;line-height:.95;text-align:center;animation:stretch 1.4s cubic-bezier(.2,.8,.2,1) both}
 @keyframes stretch{from{letter-spacing:-.08em;transform:scaleY(1.35);opacity:0}}
-.hang{display:flex;justify-content:center;margin-top:48px;width:100%}
+.hang{display:flex;justify-content:center;margin-top:110px;width:100%}
 .hang img{width:min(40vw,400px);transform-origin:50% 0;animation:sway 6s ease-in-out infinite alternate}
 .hang .h2img{margin-left:-6vw;animation-delay:-3s}
 @keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
