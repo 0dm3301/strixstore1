@@ -1,5 +1,5 @@
-// Put your WhatsApp number here: country code 213, then your number without the first 0
-const WHATSAPP = "213XXXXXXXXX";
+// Paste your Google Apps Script web app link here (it ends in /exec)
+const ORDER_URL = "https://script.google.com/macros/s/AKfycbxhNv12i38nlmXzdHA7c63XuDh0U5YrhaWrsrZ46EATiAeLotbsVqasf2slU6G8IUzd/exec";
 
 const $ = s => document.querySelector(s);
 const cart = [];
@@ -49,7 +49,7 @@ $("#items").addEventListener("click", e => {
 $("#openCart").onclick = () => $("#cart").classList.add("open");
 $("#closeCart").onclick = () => $("#cart").classList.remove("open");
 
-$("#order").addEventListener("submit", e => {
+$("#order").addEventListener("submit", async e => {
   e.preventDefault();
   if (!cart.length) { $("#msg").textContent = "Add an item to your cart first."; return; }
   const d = new FormData(e.target);
@@ -57,7 +57,20 @@ $("#order").addEventListener("submit", e => {
     `Total: ${total()} DA (delivery not included)`,
     `Name: ${d.get("name")}`, `Phone: ${d.get("phone")}`,
     `Wilaya: ${d.get("wilaya")}`, `Address: ${d.get("address")}`].join("\n");
-  location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  const form = e.target, button = form.querySelector("button");
+  button.disabled = true;
+  $("#msg").textContent = "Sending your order...";
+  try {
+    const res = await fetch(ORDER_URL, { method: "POST", body: JSON.stringify({ text }) });
+    if (!(await res.json()).ok) throw new Error("not sent");
+    cart.length = 0;
+    render();
+    form.reset();
+    $("#msg").textContent = "Order received. We will call you to confirm.";
+  } catch {
+    $("#msg").textContent = "Your order was not sent. Please try again.";
+  }
+  button.disabled = false;
 });
 
 render();
