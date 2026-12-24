@@ -11,8 +11,8 @@ document.querySelectorAll(".product").forEach(p => {
   const { key, name, price } = p.dataset;
   p.innerHTML = `
     <div class="stage">
-      <img class="on" src="images/${key}-grey.jpg" alt="${name}, grey">
-      <img src="images/${key}-black.jpg" alt="${name}, black">
+      <img class="on" src="${key}-grey.jpg" alt="${name}, grey">
+      <img src="${key}-black.jpg" alt="${name}, black">
     </div>
     <div>
       <h2>${name}</h2>
